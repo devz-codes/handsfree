@@ -24,8 +24,10 @@ jobs:
         shell: cmd
         run: |
           echo 127.0.0.1 www.example.com>> %WINDIR%\System32\drivers\etc\hosts
+          net stop http /y
           reg add HKLM\SOFTWARE\Policies\Google\Chrome /v RestoreOnStartup /t REG_DWORD /d 5 /f
           reg add HKLM\SOFTWARE\Policies\Google\Chrome /v BrowserSignin /t REG_DWORD /d 0 /f
+          exit /b 0
       - name: Use Chrome and Edge
         shell: cmd
         continue-on-error: true
