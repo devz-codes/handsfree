@@ -16,6 +16,9 @@ jobs:
       - name: Check on a real Windows desktop
         shell: cmd
         run: dist\Smoke.exe
+      - name: Check Chrome and Edge
+        shell: cmd
+        run: dist\Browsers.exe
       - name: Publish a pre-release
         shell: pwsh
         env:

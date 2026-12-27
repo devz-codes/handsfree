@@ -13,4 +13,5 @@ echo Built dist\Handsfree.exe
 if /i not "%~1"=="test" exit /b 0
 "%CSC%" /nologo /codepage:65001 /target:exe /define:NOMAIN /out:dist\Tests.exe %RES% %REFS% src\*.cs tests\Tests.cs || exit /b 1
 "%CSC%" /nologo /codepage:65001 /target:exe /define:NOMAIN /out:dist\Smoke.exe %RES% %REFS% src\*.cs tests\WindowsSmoke.cs || exit /b 1
+"%CSC%" /nologo /codepage:65001 /target:exe /define:NOMAIN /out:dist\Browsers.exe %RES% %REFS% src\*.cs tests\Browsers.cs || exit /b 1
 dist\Tests.exe || exit /b 1

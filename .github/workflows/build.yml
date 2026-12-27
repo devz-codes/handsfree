@@ -17,10 +17,13 @@ jobs:
       - name: Check on a real Windows desktop
         shell: cmd
         run: dist\Smoke.exe
+      - name: Check Chrome and Edge
+        shell: cmd
+        run: dist\Browsers.exe
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: handsfree
           path: |
             dist/Handsfree.exe
-            dist/smoke-*.jpg
+            dist/*.jpg

@@ -1,0 +1,30 @@
+# Takes fresh pictures of the real app for the README and puts them on the "pictures" branch.
+name: Pictures
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pictures:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Use a larger screen if this machine allows it
+        shell: pwsh
+        continue-on-error: true
+        run: Set-DisplayResolution -Width 1600 -Height 900 -Force
+      - name: Build
+        shell: cmd
+        run: build.cmd test
+      - name: Use Chrome and Edge
+        shell: cmd
+        continue-on-error: true
+        run: dist\Browsers.exe
+      - name: Save the pictures
+        shell: bash
+        run: |
+          git switch --orphan pictures
+          git add -f dist/*.jpg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Pictures of the app"
+          git push -f origin pictures
