@@ -45,6 +45,7 @@ namespace Handsfree
                     Check("a panel opens in Edge without script errors", said.StartsWith("Panel is open") && !said.Contains("ERRORS")); Console.WriteLine("      " + said);
                     var move = panels.Action(null, "start", ""); Check("the panel answers a spoken request", move == "Started"); Console.WriteLine("      " + move);
                     Thread.Sleep(1500); File.WriteAllBytes("dist\\smoke-panel.jpg", d.Screenshot());
+                    panels.Tool(Json.Obj("op", "close", "name", "focus-timer"), no); Thread.Sleep(700);
 
                     using (var app = System.Diagnostics.Process.Start("dist\\Handsfree.exe"))
                     {

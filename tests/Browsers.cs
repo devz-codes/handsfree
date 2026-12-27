@@ -16,7 +16,7 @@ namespace Handsfree
 {
     static class Browsers
     {
-        static int failed; static string site, list = ""; static volatile string searched = "", clicked = "";
+        static int failed; static string site, list = ""; static volatile string searched = "", clicked = ""; static int stage;
         static void Check(string what, bool ok) { if (!ok) failed++; Console.WriteLine((ok ? "PASS  " : "FAIL  ") + what); }
 
         const string Style = "<!doctype html><meta charset=utf-8><style>body{margin:0;font:17px 'Segoe UI',sans-serif;color:#1c2421;background:#f3f6f4}header{background:#0e6e56;color:#fff;padding:18px 36px;font-size:22px;font-weight:600}main{max-width:640px;padding:28px 36px}h1{font-size:28px;margin:0 0 18px}form{display:flex;gap:12px;align-items:end}label{display:grid;gap:4px;font-size:14px;color:#5c6963}input{font:inherit;font-size:18px;padding:10px;width:170px;border:1px solid #b9c5bf;border-radius:8px}button,.b{font:inherit;font-weight:600;padding:12px 20px;border:0;border-radius:8px;background:#0e6e56;color:#fff}.r{display:flex;justify-content:space-between;background:#fff;border:1px solid #d6dcd8;border-radius:10px;padding:16px 20px;margin-top:12px}.r b{font-size:20px}</style>";
@@ -50,9 +50,14 @@ namespace Handsfree
         }
         static string Reply(string path, string body)
         {
-            object content; var msgs = new List<object>(Json.List(Json.Read(body), "messages")); int turn = (msgs.Count + 1) / 2;
+            object content; var msgs = new List<object>(Json.List(Json.Read(body), "messages"));
             var first = Json.Str(new List<object>(Json.List(msgs[0], "content"))[0], "text"); var last = new List<object>(Json.List(msgs[msgs.Count - 1], "content"))[0];
-            list = Json.Str(last, "text") ?? Json.Str(last, "content") ?? list; bool edge = first.Contains("invoice");
+            list = Json.Str(last, "text") ?? Json.Str(last, "content") ?? list; bool edge = first.Contains("The user now says: In Edge");
+            if (msgs.Count == 1) stage = 0;
+            // A new browser may greet people first. Politely move past it.
+            var hello = Regex.Match(list, "\\[(\\d+)\\] button \"(Stay signed out|Don't sign in|Start without your data|Continue without signing in|Confirm and continue|Continue without this data)[^\"]*\"");
+            if (stage == 1 && hello.Success) return Wrap(Act("{\"steps\":[{\"do\":\"click\",\"id\":" + hello.Groups[1] + "},{\"do\":\"wait\",\"ms\":3000}]}"));
+            int turn = ++stage;
             try
             {
                 if (turn == 1) content = Act("{\"steps\":[{\"do\":\"open\",\"target\":\"" + (edge ? "edge" : "chrome") + "\"},{\"do\":\"wait\",\"ms\":2500}]}");
@@ -66,6 +71,10 @@ namespace Handsfree
                 else content = Json.Obj("type", "text", "text", edge ? "It is the circled button." : "The cheapest is the 07:10, for ₹3,450.");
             }
             catch (StepException e) { failed++; Console.WriteLine("FAIL  " + e.Message + "\n" + list); content = Json.Obj("type", "text", "text", "Could not finish."); }
+            return Wrap(content);
+        }
+        static string Wrap(object content)
+        {
             return Json.Write(Json.Obj("content", new[] { content }, "stop_reason", "end_turn", "usage", Json.Obj("input_tokens", 9000, "output_tokens", 500)));
         }
         static object Act(string input) { return Json.Obj("type", "tool_use", "id", "t", "name", "act", "input", Json.Read(input)); }

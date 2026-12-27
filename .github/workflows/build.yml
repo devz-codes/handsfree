@@ -17,6 +17,9 @@ jobs:
       - name: Check on a real Windows desktop
         shell: cmd
         run: dist\Smoke.exe
+      - name: Skip Edge's welcome tour
+        shell: cmd
+        run: reg add HKLM\SOFTWARE\Policies\Microsoft\Edge /v HideFirstRunExperience /t REG_DWORD /d 1 /f
       - name: Check Chrome and Edge
         shell: cmd
         run: dist\Browsers.exe
