@@ -4,24 +4,33 @@
 
 # Handsfree
 
-**Talk to your Windows PC and it does the work.**<br>
-Chrome, Edge and your other apps, controlled by voice with your own Claude API key. No ChatGPT plan needed.
+**A Claude-powered alternative to OpenAI's Skydive, for Windows**<br>
+Ask by voice or text, and Claude works your mouse and keyboard in Chrome, Edge and other apps.<br>
+Gemini does the listening and talking. You use your own API keys, so you don't need a ChatGPT plan.
 
 [Download](../../releases) · [User guide](docs/USER_GUIDE.md) · [How it works](docs/HOW_IT_WORKS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-![Handsfree in action](docs/images/tour.webp)
+![Illustration of how Handsfree works](docs/images/tour.webp)
+
+<sub>Illustration of how it works</sub>
 
 </div>
 
-Say "open Chrome and find me a flight from Mumbai to Goa" and watch the mouse go. Handsfree works in the browser you already use, with your tabs and your logins. Gemini does the listening and Claude does the thinking.
+> **Early beta.** The automated tests use scripted AI replies. Handsfree hasn't yet been tested with live Claude, live Gemini or a real microphone.
+
+Handsfree is built to work in the browser you already use, with your tabs and your logins. For example: "open Chrome and find me a flight from Mumbai to Goa".
 
 ![Handsfree searching for flights in Chrome](docs/images/chrome.jpg)
+
+<sub>The real app in Chrome, on a sample page with scripted replies</sub>
 
 Not sure where something is? Ask, and it marks the spot.
 
 ![Handsfree pointing at the invoice button in Edge](docs/images/edge.jpg)
 
-Need a tool that doesn't exist? Describe it. Timers, trackers, calculators, forms: Claude builds a small window you can click or talk to, and it's still there tomorrow.
+<sub>The real app in Edge, on a sample page with scripted replies</sub>
+
+Need a tool that doesn't exist? Describe it. Timers, trackers, calculators, forms: Claude builds a small window you can click or talk to, and it's saved for next time.
 
 <img src="docs/images/focus-timer.png" width="360" alt="Focus timer">
 
@@ -44,28 +53,28 @@ Windows will probably warn you about an unknown publisher, because the app isn't
 
 ## Why not just use Skydive?
 
-[Skydive](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) is OpenAI's version of this idea. It's faster and more polished. If you already pay for it, you may not need Handsfree. I'd pick Handsfree if you:
+[Skydive](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) is OpenAI's own app for controlling your computer by voice. Handsfree is a smaller, independent project, not a copy of it, and doesn't claim to match its features. If you already pay for Skydive, you may not need this. I'd pick Handsfree if you:
 
 - have a Claude API key and don't want a ChatGPT Pro plan
-- would rather pay per task than per month
+- would rather pay for what you use than a monthly plan
 - live in the EEA, the UK or Switzerland, where Skydive isn't included with Pro
 - want to read the code, change it, or choose the model
 
 | | Handsfree | Skydive |
 |---|---|---|
-| **You need** | A Claude API key | ChatGPT Pro or Business Premium |
-| **You pay** | For what you use, about $0.10 for a typical task | From $100 a month on Pro |
+| **You need** | A Claude API key, plus a Gemini key for voice | ChatGPT Pro or Business Premium |
+| **You pay** | API usage. Not yet measured | From $100 a month on Pro |
 | **Runs on** | Windows | Mac and Windows |
 | **Models** | Sonnet, Opus or Haiku | OpenAI's |
-| **Speed** | A few seconds between steps | Close to real time |
+| **Speed** | Not yet measured | Not compared |
 | **Code** | Open source, MIT | Closed |
 | **Screen and voice data** | Goes to Anthropic and Google on your own keys | Goes to OpenAI, which says it keeps no audio or video |
 
-Checked on 27 December 2026. The $0.10 is an estimate, and heavy use can cost more than a subscription. ChatGPT Plus also has a Skydive trial until 2 January 2027.
+Skydive details checked on 27 December 2026. Heavy API use can cost more than a subscription; the [user guide](docs/USER_GUIDE.md#what-it-costs) has rough estimates. ChatGPT Plus also has a Skydive trial until 2 January 2027.
 
 ## Before you rely on it
 
-This is an early beta and it's moving your real mouse.
+It moves your real mouse.
 
 - It makes mistakes. Keep an eye on it and close anything private first.
 - There's no spending limit in the app. [Set one with Anthropic](docs/USER_GUIDE.md#what-it-costs).
