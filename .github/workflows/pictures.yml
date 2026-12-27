@@ -20,9 +20,17 @@ jobs:
       - name: Skip Edge's welcome tour
         shell: cmd
         run: reg add HKLM\SOFTWARE\Policies\Microsoft\Edge /v HideFirstRunExperience /t REG_DWORD /d 1 /f
+      - name: Tidy up for the camera
+        shell: cmd
+        run: |
+          echo 127.0.0.1 www.example.com>> %WINDIR%\System32\drivers\etc\hosts
+          reg add HKLM\SOFTWARE\Policies\Google\Chrome /v RestoreOnStartup /t REG_DWORD /d 5 /f
+          reg add HKLM\SOFTWARE\Policies\Google\Chrome /v BrowserSignin /t REG_DWORD /d 0 /f
       - name: Use Chrome and Edge
         shell: cmd
         continue-on-error: true
+        env:
+          HANDSFREE_SITE: www.example.com
         run: dist\Browsers.exe
       - name: Save the pictures
         shell: bash

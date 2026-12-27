@@ -22,15 +22,15 @@ namespace Handsfree
         const string Style = "<!doctype html><meta charset=utf-8><style>body{margin:0;font:17px 'Segoe UI',sans-serif;color:#1c2421;background:#f3f6f4}header{background:#0e6e56;color:#fff;padding:18px 36px;font-size:22px;font-weight:600}main{max-width:640px;padding:28px 36px}h1{font-size:28px;margin:0 0 18px}form{display:flex;gap:12px;align-items:end}label{display:grid;gap:4px;font-size:14px;color:#5c6963}input{font:inherit;font-size:18px;padding:10px;width:170px;border:1px solid #b9c5bf;border-radius:8px}button,.b{font:inherit;font-weight:600;padding:12px 20px;border:0;border-radius:8px;background:#0e6e56;color:#fff}.r{display:flex;justify-content:space-between;background:#fff;border:1px solid #d6dcd8;border-radius:10px;padding:16px 20px;margin-top:12px}.r b{font-size:20px}</style>";
         static string Page(string path)
         {
-            if (path.StartsWith("/invoice")) { if (path.Contains("done")) clicked = "yes"; return Style + "<title>Orders</title><header>Paper & Pen</header><main><h1>Order 20418</h1><div class=r><span>Notebook, A5</span><b>₹420</b></div><div class=r><span>Fountain pen</span><b>₹1,150</b></div><div class=r><span>Total paid</span><b>₹1,570</b></div><p style='display:flex;gap:12px;margin-top:24px'><button style='background:#5c6963'>Track order</button><button onclick=\"location='/invoice?done'\">Download invoice</button></p></main>"; }
+            if (path.StartsWith("/orders")) { if (path.Contains("done")) clicked = "yes"; return Style + "<title>Orders</title><header>Paper & Pen</header><main><h1>Order 20418</h1><div class=r><span>Notebook, A5</span><b>₹420</b></div><div class=r><span>Fountain pen</span><b>₹1,150</b></div><div class=r><span>Total paid</span><b>₹1,570</b></div><p style='display:flex;gap:12px;margin-top:24px'><button style='background:#5c6963'>Track order</button><button onclick=\"location='/orders?done'\">Download invoice</button></p></main>"; }
             var q = Regex.Match(path, "from=([^&]*)&to=([^&]*)"); var rows = "";
             if (q.Success) { searched = q.Groups[1].Value + ">" + q.Groups[2].Value; foreach (var f in new[] { "07:10|₹3,450", "11:45|₹3,980", "18:20|₹4,210" }) rows += "<div class=r><b>" + f.Split('|')[0] + "</b><span>" + q.Groups[1].Value + " to " + q.Groups[2].Value + ", direct</span><b>" + f.Split('|')[1] + "</b></div>"; }
             return Style + "<title>Trip finder</title><header>Trip finder</header><main><h1>Find a flight</h1><form><label>From<input name=from autocomplete=off value='" + (q.Success ? q.Groups[1].Value : "") + "'></label><label>To<input name=to autocomplete=off value='" + (q.Success ? q.Groups[2].Value : "") + "'></label><button>Search flights</button></form>" + rows + "</main>";
         }
 
-        static int Serve(Func<string, string, string> answer, string type)
+        static int Serve(Func<string, string, string> answer, string type, int port)
         {
-            var l = new TcpListener(IPAddress.Loopback, 0); l.Start();
+            var l = new TcpListener(IPAddress.Loopback, port); l.Start();
             new Thread(() => { while (true) { var c = l.AcceptTcpClient(); System.Threading.Tasks.Task.Run(() => { try { using (c) using (var s = c.GetStream())
             {
                 s.ReadTimeout = 20000; var h = new StringBuilder(); int b; while ((b = s.ReadByte()) >= 0) { h.Append((char)b); if (b == '\n' && h.ToString().EndsWith("\r\n\r\n")) break; }
@@ -61,14 +61,14 @@ namespace Handsfree
             try
             {
                 if (turn == 1) content = Act("{\"steps\":[{\"do\":\"open\",\"target\":\"" + (edge ? "edge" : "chrome") + "\"},{\"do\":\"wait\",\"ms\":2500}]}");
-                else if (turn == 2) content = Act("{\"steps\":[{\"do\":\"key\",\"keys\":\"ctrl+l\"},{\"do\":\"type\",\"text\":\"" + site + (edge ? "/invoice" : "/") + "\",\"enter\":true},{\"do\":\"wait\",\"ms\":2500}]}");
+                else if (turn == 2) content = Act("{\"steps\":[{\"do\":\"key\",\"keys\":\"ctrl+l\"},{\"do\":\"type\",\"text\":\"" + site + (edge ? "/orders" : "/flights") + "\",\"enter\":true},{\"do\":\"wait\",\"ms\":2500}]}");
                 else if (turn == 3 && !edge) content = Act("{\"steps\":[{\"do\":\"type\",\"id\":" + Find("text field", "From").Groups[1] + ",\"text\":\"Mumbai\"},{\"do\":\"type\",\"id\":" + Find("text field", "To").Groups[1] + ",\"text\":\"Goa\"},{\"do\":\"click\",\"id\":" + Find("button", "Search flights").Groups[1] + "},{\"do\":\"wait\",\"ms\":1500}]}");
                 else if (turn == 3)
                 {
-                    var b = Find("button", "Download invoice"); int x = int.Parse(b.Groups[2].Value), y = int.Parse(b.Groups[3].Value), r = int.Parse(b.Groups[4].Value) / 2 + 14; bx = x; by = y;
-                    content = Json.Obj("type", "tool_use", "id", "t3", "name", "overlay", "input", Json.Read("{\"items\":[{\"id\":\"ring\",\"kind\":\"circle\",\"x\":" + x + ",\"y\":" + y + ",\"r\":" + r + ",\"color\":\"#ff8a00\",\"thick\":5},{\"id\":\"arrow\",\"kind\":\"arrow\",\"x\":" + (x + 190) + ",\"y\":" + (y - 120) + ",\"x2\":" + (x + r * 3 / 4 + 8) + ",\"y2\":" + (y - r * 3 / 4) + ",\"color\":\"#ff8a00\",\"thick\":5},{\"id\":\"note\",\"text\":\"Click here for your invoice\",\"x\":" + (x + 190) + ",\"y\":" + (y - 145) + ",\"size\":24}]}"));
+                    var b = Find("button", "Download invoice"); int x = int.Parse(b.Groups[2].Value), y = int.Parse(b.Groups[3].Value), w = int.Parse(b.Groups[4].Value) + 20, h = int.Parse(b.Groups[5].Value) + 20; bx = x; by = y;
+                    content = Json.Obj("type", "tool_use", "id", "t3", "name", "overlay", "input", Json.Read("{\"items\":[{\"id\":\"frame\",\"kind\":\"box\",\"x\":" + (x - w / 2) + ",\"y\":" + (y - h / 2) + ",\"w\":" + w + ",\"h\":" + h + ",\"color\":\"#ff8a00\",\"thick\":5},{\"id\":\"arrow\",\"kind\":\"arrow\",\"x\":" + (x + 190) + ",\"y\":" + (y + 110) + ",\"x2\":" + (x + 40) + ",\"y2\":" + (y + h / 2 + 10) + ",\"color\":\"#ff8a00\",\"thick\":5},{\"id\":\"note\",\"text\":\"Click here for your invoice\",\"x\":" + (x + 190) + ",\"y\":" + (y + 135) + ",\"size\":24}]}"));
                 }
-                else content = Json.Obj("type", "text", "text", edge ? "It is the circled button." : "The cheapest is the 07:10, for ₹3,450.");
+                else content = Json.Obj("type", "text", "text", edge ? "It is the marked button." : "The cheapest is the 07:10, for ₹3,450.");
             }
             catch (StepException e) { failed++; Console.WriteLine("FAIL  " + e.Message + "\n" + list); content = Json.Obj("type", "text", "text", "Could not finish."); }
             return Wrap(content);
@@ -87,7 +87,10 @@ namespace Handsfree
             Native.SetProcessDpiAwarenessContext((IntPtr)(-4)); Application.EnableVisualStyles();
             var keep = Settings.Load(); if (keep.ClaudeKey.Length > 0) { Console.WriteLine("This PC has Handsfree settings. Run this on a test PC."); return 1; }
             new Settings { ClaudeKey = "stand-in" }.Save();
-            site = "http://127.0.0.1:" + Serve((p, b) => Page(p), "text/html"); var claude = "http://127.0.0.1:" + Serve(Reply, "application/json") + "/";
+            var name = Environment.GetEnvironmentVariable("HANDSFREE_SITE");   // a made-up name for the pictures, set up in the hosts file
+            if (name != null) { Serve((p, b) => Page(p), "text/html", 80); site = "http://" + name; } else site = "http://127.0.0.1:" + Serve((p, b) => Page(p), "text/html", 0);
+            var claude = "http://127.0.0.1:" + Serve(Reply, "application/json", 0) + "/";
+            Native.EnumWindows((h, l) => { if (Native.IsWindowVisible(h) && Native.Title(h).Length > 0 && Native.Title(h) != "Program Manager") Native.ShowWindow(h, 6); return true; }, IntPtr.Zero);
             var desk = new WindowsDesktop(); var form = new MainForm(desk, claude, null); form.HandleCreated += delegate { form.AttachWindows(desk); };
             var work = new Thread(() =>
             {
@@ -96,7 +99,7 @@ namespace Handsfree
                     Thread.Sleep(2500); form.Invoke((Action)(() => Native.SetWindowDisplayAffinity(form.Handle, 0)));   // show our window in the pictures
                     Ask(form, "Open Chrome and find me a flight from Mumbai to Goa", "₹3,450."); File.WriteAllBytes("dist\\chrome.jpg", desk.Screenshot());
                     Check("Chrome: opens, fills in a form and searches", searched == "Mumbai>Goa"); Check("Chrome: the results can be read back", list.Contains("07:10"));
-                    Ask(form, "In Edge, show me where to download my invoice", "circled button."); Thread.Sleep(700); File.WriteAllBytes("dist\\edge.jpg", desk.Screenshot());
+                    Ask(form, "In Edge, show me where to download my invoice", "marked button."); Thread.Sleep(700); File.WriteAllBytes("dist\\edge.jpg", desk.Screenshot());
                     desk.Do(Json.Obj("do", "click", "x", bx, "y", by), CancellationToken.None); Thread.Sleep(1500);
                     Check("Edge: a click goes through the drawing to the button", clicked == "yes");
                 }
