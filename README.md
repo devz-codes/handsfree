@@ -54,6 +54,20 @@ You need Windows 10 (2004 or later) or Windows 11, and a [Claude API key](https:
 
 Windows will probably warn you about an unknown publisher, because the app isn't code-signed yet. There's a checksum on every release, or you can [build it yourself](CONTRIBUTING.md#build-it) with one command.
 
+## Choose your models
+
+Click **Settings** in the app to change models or keys. The picture shows the defaults.
+
+<img src="docs/images/settings.jpg" width="420" alt="Handsfree settings window with API keys and model choices">
+
+<sub>The app's Settings window on Windows, with made-up keys</sub>
+
+| Setting | Default | You can change it to |
+|---|---|---|
+| **Claude model for tasks** | Sonnet 5.6 | Opus 5.6 (stronger, double the price) or Haiku 5.5 (quickest and cheapest) |
+| **Claude model for live watching** | Haiku 5.5 | Sonnet 5.6 or Opus 5.6, which cost much more |
+| **Gemini voice model** | `gemini-4-live` | Another Gemini Live model, typed in by name |
+
 ## Why not just use Skydive?
 
 [Skydive](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) is OpenAI's own app for controlling your computer by voice. Handsfree is a smaller, independent project, not a copy of it, and doesn't claim to match its features. If you already pay for Skydive, you may not need this. I'd pick Handsfree if you:

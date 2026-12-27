@@ -115,7 +115,7 @@ namespace Handsfree
         {
             using (var f = new SettingsForm(new Settings { ClaudeKey = "made-up-claude-key-for-the-picture", GeminiKey = "made-up-gemini-key-for-picture" }))
             {
-                f.Show(); Application.DoEvents(); Thread.Sleep(600); Application.DoEvents();
+                f.Show(); f.ActiveControl = Inside<Button>(f, x => x.Text == "Save"); Application.DoEvents(); Thread.Sleep(600); Application.DoEvents();
                 using (var b = new Bitmap(f.Width, f.Height)) { f.DrawToBitmap(b, new Rectangle(0, 0, f.Width, f.Height)); b.Save("dist\\settings.jpg", System.Drawing.Imaging.ImageFormat.Jpeg); }
                 f.Close();
             }
