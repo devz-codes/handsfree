@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Checked in Chrome and Edge on Windows with every change
-- New README and tour
+- New README and tour, showing how it works live
 
 ## 0.2.0 (beta)
 

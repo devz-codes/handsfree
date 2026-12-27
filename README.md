@@ -5,7 +5,7 @@
 # Handsfree
 
 **A Claude-powered alternative to OpenAI's Skydive, for Windows**<br>
-Ask by voice or text, and Claude works your mouse and keyboard in Chrome, Edge and other apps.<br>
+Ask by voice or text, and Claude works your mouse and keyboard live, in Chrome, Edge and other apps.<br>
 Gemini does the listening and talking. You use your own API keys, so you don't need a ChatGPT plan.<br>
 **Windows only. Not for Mac or Linux.**
 
@@ -18,6 +18,15 @@ Gemini does the listening and talking. You use your own API keys, so you don't n
 </div>
 
 > **Early beta.** Every feature has been tried live. The automated tests use scripted AI replies.
+
+## It works live
+
+Handsfree acts on your own screen while you watch.
+
+- **See every step.** Your mouse moves, the typing appears, and the app lists each step as it happens.
+- **Change your mind halfway.** Say "only flights after 5 pm" while it's working, and it takes that in.
+- **Stop it any time.** Press **Esc**, click **Stop** or say "stop".
+- **Ask it to keep watch.** It can follow something on screen, like an upload, and update a label as it changes.
 
 Handsfree is built to work in the browser you already use, with your tabs and your logins. For example: "open Chrome and find me a flight from Mumbai to Goa".
 
@@ -82,6 +91,8 @@ Click **Settings** in the app to change models or keys. The picture shows the de
 | **You pay** | API usage. Not yet measured | From $100 a month on Pro |
 | **Runs on** | Windows | Mac and Windows |
 | **Models** | Sonnet, Opus or Haiku | OpenAI's |
+| **Works live on your screen** | Yes | Yes |
+| **How it follows the screen** | Rereads the on-screen controls as it works, with screenshots when needed | Continuous live video |
 | **Speed** | Not yet measured | Not compared |
 | **Code** | Open source, MIT | Closed |
 | **Screen and voice data** | Goes to Anthropic and Google on your own keys | Goes to OpenAI, which says it keeps no audio or video |
