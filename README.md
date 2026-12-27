@@ -39,7 +39,7 @@ Need a tool that doesn't exist? Describe it. Timers, trackers, calculators, form
 
 ## Getting started
 
-You need Windows 10 (2004 or later) or Windows 11, and a [Claude API key](https://platform.claude.com) with some credit. To use your voice, add a [Gemini API key](https://aistudio.google.com/apikey): free or paid, but it must be paid in the EEA, the UK and Switzerland.
+You need Windows 10 (2004 or later) or Windows 11, and a [Claude API key](https://platform.claude.com) with some credit. To use your voice, add a [Gemini API key](https://aistudio.google.com/apikey) (free or paid).
 
 1. Download `Handsfree.exe` from [Releases](../../releases) and open it. There's nothing to install.
 2. Paste in your keys and click **Save**.
@@ -60,7 +60,6 @@ Windows will probably warn you about an unknown publisher, because the app isn't
 
 - have a Claude API key and don't want a ChatGPT Pro plan
 - would rather pay for what you use than a monthly plan
-- live in the EEA, the UK or Switzerland, where Skydive isn't included with Pro
 - want to read the code, change it, or choose the model
 
 | | Handsfree | Skydive |
@@ -83,7 +82,7 @@ It moves your real mouse.
 - There's no spending limit in the app. [Set one with Anthropic](docs/USER_GUIDE.md#what-it-costs).
 - Details and pictures of your screen go to Anthropic. Your voice and task results go to Google. On a free Gemini key, Google can use what you send. [Privacy](PRIVACY.md) has the details.
 - It can't control apps that run as administrator.
-- Google's terms ask for users to be 18 or over, and for a paid Gemini key in the EEA, the UK and Switzerland.
+- Google's terms ask for users to be 18 or over.
 
 ## Contributing
 
