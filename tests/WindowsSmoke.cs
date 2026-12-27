@@ -37,6 +37,22 @@ namespace Handsfree
                     }
                     Cursor.Position = new Point(5, 5); d.Do(Json.Obj("do", "move", "x", 200, "y", 150), no); var at = Cursor.Position;
                     Check("the mouse lands where it should", Math.Abs((at.X - d.View.X) * d.ViewScale - 200) < 2 && Math.Abs((at.Y - d.View.Y) * d.ViewScale - 150) < 2);
+
+                    overlay.Clear();
+                    var home = Path.Combine(Path.GetTempPath(), "handsfree-smoke-" + Guid.NewGuid().ToString("N")); var panels = new Panels(home);
+                    panels.ShowWindow = (u, t, w, h, p) => Panels.OpenInEdge(u, t, w, h, p, Screen.PrimaryScreen.WorkingArea, Path.Combine(home, "edge"));
+                    var said = panels.Tool(Json.Obj("op", "open", "name", "rock-paper-scissors", "title", "Rock paper scissors"), no);
+                    Check("a panel opens in Edge without script errors", said.StartsWith("Panel is open") && !said.Contains("ERRORS")); Console.WriteLine("      " + said);
+                    var move = panels.Action(null, "play", "rock"); Check("the panel answers a spoken move", move.Contains("-")); Console.WriteLine("      " + move);
+                    Thread.Sleep(1500); File.WriteAllBytes("dist\\smoke-panel.jpg", d.Screenshot());
+
+                    using (var app = System.Diagnostics.Process.Start("dist\\Handsfree.exe"))
+                    {
+                        Thread.Sleep(6000); bool main = false, settings = false;
+                        Native.EnumWindows((h, l) => { if (Native.Pid(h) == app.Id && Native.IsWindowVisible(h)) { if (Native.Title(h) == "Handsfree") main = true; if (Native.Title(h) == "Handsfree settings") settings = true; } return true; }, IntPtr.Zero);
+                        Check("the app opens and asks for keys", main && settings && !app.HasExited);
+                        File.WriteAllBytes("dist\\smoke-app.jpg", d.Screenshot()); if (!app.HasExited) app.Kill();
+                    }
                 }
                 catch (Exception e) { failed++; Console.WriteLine("FAIL  " + e); }
                 if (failed > 0) Console.WriteLine("\nLast screen list:\n" + list);

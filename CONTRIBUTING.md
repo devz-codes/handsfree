@@ -20,7 +20,7 @@ The app appears at `dist\Handsfree.exe`.
 build.cmd test
 ```
 
-This uses stand-in servers, so it needs no keys and costs nothing. To check real clicking, typing and drawing, run `dist\Smoke.exe` and leave the mouse alone for a few seconds. It opens Notepad.
+This uses stand-in servers, so it needs no keys and costs nothing. To check real clicking, typing and drawing, run `dist\Smoke.exe` and leave the mouse alone for a few seconds. It opens Notepad, a panel in Edge and the app itself.
 
 Both also run on every pull request.
 
