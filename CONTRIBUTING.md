@@ -37,6 +37,7 @@ By contributing, you agree that your work is released under the [MIT licence](LI
 
 ## Make a release
 
-1. Update the version in `src/App.cs` and the changelog.
-2. Push a tag such as `v0.2.0`. GitHub builds and tests the app, then prepares a draft pre-release with its checksum.
-3. Try the draft's `Handsfree.exe` on a real PC, then publish it.
+1. Update the version in `src/App.cs` and the changelog, and merge to `main`.
+2. On GitHub, open **Actions > Release > Run workflow**.
+
+GitHub builds the app, tests it on a Windows desktop, and publishes it as a pre-release with its checksum. If a test fails, nothing is published.

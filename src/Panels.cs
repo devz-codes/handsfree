@@ -40,7 +40,7 @@ namespace Handsfree
             catch (SocketException) { server = new TcpListener(IPAddress.Loopback, 0); server.Start(); }
             port = ((IPEndPoint)server.LocalEndpoint).Port;
             new Thread(Accept) { IsBackground = true }.Start();
-            var sample = PathOf("rock-paper-scissors"); if (!File.Exists(sample)) File.WriteAllText(sample, Asset("rock-paper-scissors.html"));
+            foreach (var n in new[] { "focus-timer", "rock-paper-scissors" }) if (!File.Exists(PathOf(n))) File.WriteAllText(PathOf(n), Asset(n + ".html"));
         }
         static readonly string Bridge = Asset("bridge.js");
         static string Asset(string name)

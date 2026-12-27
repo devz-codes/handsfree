@@ -1,11 +1,11 @@
 name: Release
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -16,12 +16,12 @@ jobs:
       - name: Check on a real Windows desktop
         shell: cmd
         run: dist\Smoke.exe
-      - name: Prepare a draft pre-release
+      - name: Publish a pre-release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
         run: |
+          $tag = 'v' + (Get-Item dist/Handsfree.exe).VersionInfo.FileVersion -replace '\.0$', ''
           $sum = (Get-FileHash dist/Handsfree.exe -Algorithm SHA256).Hash.ToLower()
           "$sum  Handsfree.exe" | Set-Content dist/SHA256SUMS.txt
           @"
@@ -33,5 +33,5 @@ jobs:
 
           See the [changelog](https://github.com/$env:GITHUB_REPOSITORY/blob/main/CHANGELOG.md) for what is new.
           "@ | Set-Content notes.md
-          gh release create $env:TAG dist/Handsfree.exe dist/SHA256SUMS.txt --draft --prerelease --title "Handsfree $env:TAG" --notes-file notes.md
+          gh release create $tag dist/Handsfree.exe dist/SHA256SUMS.txt --prerelease --target $env:GITHUB_SHA --title "Handsfree $tag" --notes-file notes.md
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

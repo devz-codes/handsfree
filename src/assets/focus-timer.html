@@ -1,0 +1,28 @@
+<meta name="viewport" content="width=device-width">
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;gap:14px;padding:22px;background:#f7f8f6;color:#1c2421;font:600 16px "Segoe UI",system-ui,sans-serif}
+h1{margin:0;font-size:20px}.dial{position:relative;width:min(100%,46vh,300px);aspect-ratio:1;align-self:center}svg{width:100%;height:100%;transform:rotate(-90deg)}circle{fill:none;stroke-width:10}
+.track{stroke:#dbe3de}.left{stroke:#0e6e56;stroke-linecap:round;transition:stroke-dashoffset .25s linear}.mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+#time{font-size:58px;line-height:1;font-variant-numeric:tabular-nums}#note{color:#5c6963;margin-top:8px;font-weight:400}
+.row{display:flex;gap:8px;width:100%;max-width:340px}button{flex:1;font:inherit;padding:12px 6px;border:1px solid #d6dcd8;border-radius:10px;background:#fff;color:#1c2421;cursor:pointer}
+button:hover{border-color:#0e6e56}button:focus-visible{outline:3px solid #0e6e56;outline-offset:2px}#go{background:#0e6e56;border-color:#0e6e56;color:#fff;flex:2}
+</style>
+<h1>Focus timer</h1>
+<div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/><circle class="left" id="ring" cx="60" cy="60" r="54"/></svg>
+<div class="mid"><div id="time" role="timer">25:00</div><div id="note">Ready</div></div></div>
+<div class="row"><button id="less">5 min less</button><button id="more">5 min more</button></div>
+<div class="row"><button id="go">Start</button><button id="reset">Reset</button></div>
+<script>
+const $=i=>document.getElementById(i),L=2*Math.PI*54;let s={minutes:25,left:1500,end:0};$('ring').style.strokeDasharray=L;
+const left=()=>s.end?Math.max(0,Math.ceil((s.end-Date.now())/1000)):s.left,clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function draw(){const n=left();$('time').textContent=clock(n);$('ring').style.strokeDashoffset=L*(1-n/(s.minutes*60));$('go').textContent=s.end?'Pause':'Start';$('note').textContent=s.end?'Stay with it':n==0?'Time is up':n<s.minutes*60?'Paused':'Ready'}
+function keep(){hf.save(s);hf.state({minutes:s.minutes,left:clock(left()),running:!!s.end});draw()}
+function start(){if(s.end)return 'Already running';if(s.left<=0)s.left=s.minutes*60;s.end=Date.now()+s.left*1000;keep();return 'Started'}
+function pause(){if(!s.end)return 'It is not running';s.left=left();s.end=0;keep();return 'Paused at '+clock(s.left)}
+function reset(){s.end=0;s.left=s.minutes*60;keep();return 'Reset'}
+function minutes(v){const n=Math.round(parseFloat(v));if(!(n>0&&n<=180))return 'Say 1 to 180 minutes';s.minutes=n;return reset(),n+' minutes'}
+$('go').onclick=()=>s.end?pause():start();$('reset').onclick=reset;$('less').onclick=()=>minutes(Math.max(5,s.minutes-5));$('more').onclick=()=>minutes(Math.min(180,s.minutes+5));
+hf.action('start','start or carry on',start);hf.action('pause','pause',pause);hf.action('reset','back to the full time',reset);hf.action('minutes','value is the length in minutes',minutes);hf.action('time_left','how long is left',()=>clock(left()));
+setInterval(()=>{if(s.end&&left()==0){s.end=0;s.left=0;keep();hf.say('Time is up.')}draw()},250);
+hf.load().then(v=>{if(v)s=v;keep()});
+</script>

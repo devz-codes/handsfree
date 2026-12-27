@@ -12,7 +12,7 @@
 | It clicks the wrong place | Say what the button is called. Some apps, such as games, do not share their buttons with Windows, so it has to work from a picture. |
 | It cannot control one app | That app may be running as administrator. Open it normally instead. |
 | A panel does not open | Panels need Microsoft Edge or Chrome. |
-| Live watching misses rounds | Hold still for longer, improve the light, or choose a stronger watching model. |
+| Live watching misses things | It checks a few pictures at a time. Slow things down, improve the light if you use a camera, or choose a stronger watching model. |
 | It keeps going | Press **Esc**. If that fails, close it from Task Manager. |
 
 ## Still stuck?

@@ -1,5 +1,7 @@
 # User guide
 
+New here? [Watch the 2-minute tour](video/handsfree-tour.mp4) first.
+
 ## The window
 
 | Part | What it does |
@@ -34,16 +36,16 @@ These are instructions to an AI, not locks. Watch any task that matters.
 
 - "Put a label over this chart that says Draft."
 - "Point an arrow at the Save button."
-- "Change the score to 3 - 2."
+- "Change that label to Final."
 - "Clear the drawings."
 
 Your clicks go straight through anything drawn.
 
 ## Live watching
 
-"Open the camera, put our names above our heads, and keep score of rock paper scissors."
+"Watch this upload and show me how it is going."
 
-Claude sets up the labels, then keeps looking and changes them as things happen. It checks a few pictures at a time and is not true video, so hold hand shapes for about two seconds. When the picture is still, it sends nothing.
+Claude sets up a label, then keeps looking and changes it as things happen. You can also ask it to keep score of a game on your camera. It checks a few pictures at a time and is not true video, so fast movement can be missed. When the picture is still, it sends nothing.
 
 Watching runs until you stop it with **Esc**, **Stop** or your voice.
 
@@ -51,10 +53,10 @@ Watching runs until you stop it with **Esc**, **Stop** or your voice.
 
 A panel is a small window that Claude builds for you.
 
-- "Make a 25-minute focus timer."
+- "Open the focus timer." This one is included. Then say "start", "pause" or "how long is left?".
 - "Build a water tracker with a glass I can fill."
 - "Make a quiz about capital cities and keep my score."
-- "Open rock paper scissors." This one is included. Then say "rock".
+- "Make a form to log my expenses and show the total."
 
 Panels are saved with their data, so you can say "open my water tracker" tomorrow. They need Microsoft Edge, which comes with Windows, or Chrome. They cannot load websites or outside data. If a panel uses the camera, Edge asks you first.
 

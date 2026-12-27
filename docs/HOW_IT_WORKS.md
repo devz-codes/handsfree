@@ -60,7 +60,7 @@ Claude writes one HTML page. The app serves it from `127.0.0.1` and opens it in 
 | `src/Windows.cs` | Reading the screen, mouse and keyboard |
 | `src/Overlay.cs` | Drawing over the screen |
 | `src/Panels.cs` | Panels and live watching |
-| `src/assets/` | Icon, panel script and the included game |
+| `src/assets/` | Icon, panel script and the included panels |
 | `tests/Tests.cs` | Tests with stand-in Claude and Gemini servers |
 | `tests/WindowsSmoke.cs` | A check on a real Windows desktop |
 
