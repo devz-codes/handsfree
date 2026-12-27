@@ -5,7 +5,7 @@
 | Part | What it does |
 |---|---|
 | **Start listening** | Turns the microphone on. Choose it again to turn it off. |
-| **Stop (Esc)** | Stops the current task and any live watching. When nothing is running, it clears drawings from the screen. |
+| **Stop (Esc)** | Stops the current task and any live watching. When nothing is running, clicking the button clears drawings. Neither turns the microphone off. |
 | Bar under the buttons | Shows how loud your microphone is. |
 | Text box and **Go** | For typing a request instead of saying it. |
 | Bottom line | An estimate of what Claude cost for the last task, and since you opened the app. |

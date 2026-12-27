@@ -2,3 +2,4 @@ dist/
 *.user
 .vs/
 settings.json
+*.whl

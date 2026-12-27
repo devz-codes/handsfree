@@ -17,7 +17,7 @@ Gemini does the listening and talking. You use your own API keys, so you don't n
 
 </div>
 
-> **Early beta.** The automated tests use scripted AI replies. Handsfree hasn't yet been tested with live Claude, live Gemini or a real microphone.
+> **Early beta.** The automated tests use scripted AI replies. Handsfree hasn't yet been tested with live Claude, live Gemini or a real microphone, so read what follows as what it's designed to do.
 
 Handsfree is built to work in the browser you already use, with your tabs and your logins. For example: "open Chrome and find me a flight from Mumbai to Goa".
 
@@ -31,13 +31,15 @@ Not sure where something is? Ask, and it marks the spot.
 
 <sub>The real app in Edge, on a sample page with scripted replies</sub>
 
-Need a tool that doesn't exist? Describe it. Timers, trackers, calculators, forms: Claude builds a small window you can click or talk to, and it's saved for next time.
+Need a tool that doesn't exist? Describe it. Timers, trackers, calculators, forms: Claude builds a small window you can click or talk to, and it's saved for next time. Panels need Edge or Chrome.
 
 <img src="docs/images/focus-timer.png" width="360" alt="Focus timer">
 
+<sub>The focus timer that comes with the app</sub>
+
 ## Getting started
 
-You need Windows 10 (2004 or later) or Windows 11, and a [Claude API key](https://platform.claude.com) with some credit. Add a free or paid [Gemini API key](https://aistudio.google.com/apikey) if you want to use your voice.
+You need Windows 10 (2004 or later) or Windows 11, and a [Claude API key](https://platform.claude.com) with some credit. To use your voice, add a [Gemini API key](https://aistudio.google.com/apikey): free or paid, but it must be paid in the EEA, the UK and Switzerland.
 
 1. Download `Handsfree.exe` from [Releases](../../releases) and open it. There's nothing to install.
 2. Paste in your keys and click **Save**.
@@ -48,7 +50,7 @@ You need Windows 10 (2004 or later) or Windows 11, and a [Claude API key](https:
 4. You'll see each step as it happens, then the answer.
 5. To talk instead, click **Start listening**.
 
-**Esc** stops everything.
+**Esc** stops a running task and live watching. It doesn't turn the microphone off; click **Stop listening** for that.
 
 Windows will probably warn you about an unknown publisher, because the app isn't code-signed yet. There's a checksum on every release, or you can [build it yourself](CONTRIBUTING.md#build-it) with one command.
 
@@ -79,7 +81,7 @@ It moves your real mouse.
 
 - It makes mistakes. Keep an eye on it and close anything private first.
 - There's no spending limit in the app. [Set one with Anthropic](docs/USER_GUIDE.md#what-it-costs).
-- What's on your screen goes to Anthropic, and your voice goes to Google. On a free Gemini key, Google can use what you send. [Privacy](PRIVACY.md) has the details.
+- Details and pictures of your screen go to Anthropic. Your voice and task results go to Google. On a free Gemini key, Google can use what you send. [Privacy](PRIVACY.md) has the details.
 - It can't control apps that run as administrator.
 - Google's terms ask for users to be 18 or over, and for a paid Gemini key in the EEA, the UK and Switzerland.
 

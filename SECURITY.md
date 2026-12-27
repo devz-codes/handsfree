@@ -2,7 +2,7 @@
 
 ## Report a problem
 
-Please do not post security problems in public issues. Use **Security > Report a vulnerability** on this repository. Include the version, the steps and what an attacker could do. This is a volunteer project, so replies may take a while. Fixes go into the newest version only.
+Please do not post the details of a security problem in a public issue. If the **Security** tab of this repository has a **Report a vulnerability** button, use it. If it doesn't, open an issue that only asks for a private way to get in touch. In your private report, include the version, the steps and what an attacker could do. This is a volunteer project, so replies may take a while. Fixes go into the newest version only.
 
 ## What to know before you use it
 
