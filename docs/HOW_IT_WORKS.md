@@ -63,5 +63,6 @@ Claude writes one HTML page. The app serves it from `127.0.0.1` and opens it in 
 | `src/assets/` | Icon, panel script and the included panels |
 | `tests/Tests.cs` | Tests with stand-in Claude and Gemini servers |
 | `tests/WindowsSmoke.cs` | A check on a real Windows desktop |
+| `tests/Browsers.cs` | The app at work in real Chrome and Edge |
 
 There are no third-party packages. Everything comes from .NET Framework 4.8 and Windows.

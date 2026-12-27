@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Checked in Chrome and Edge on Windows with every change
+- New README and tour
+
 ## 0.2.0 (beta)
 
 First public version.

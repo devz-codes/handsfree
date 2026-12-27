@@ -1,7 +1,5 @@
 # User guide
 
-New here? [Watch the 2-minute tour](video/handsfree-tour.mp4) first.
-
 ## The window
 
 | Part | What it does |
@@ -17,7 +15,8 @@ New here? [Watch the 2-minute tour](video/handsfree-tour.mp4) first.
 
 Ask for the result you want, in your own words.
 
-- "Open Chrome and search for flights from Mumbai to Goa."
+- "Open Chrome and find me a flight from Mumbai to Goa."
+- "In Edge, show me where to download my invoice."
 - "In Paint, draw a house with a red roof."
 - "What does this error mean?"
 - "Circle the button I need to change the page size."
@@ -25,6 +24,10 @@ Ask for the result you want, in your own words.
 You can add to a request while it is working: "make it bigger". Say "stop" to cancel, or ask "what are you doing?".
 
 Replies are short on purpose. For more, ask for more: "explain that in detail".
+
+### In the browser
+
+Handsfree uses Chrome and Edge the way you do: your windows, your tabs, and the sites you are already signed in to. That is handy, and it is also a reason to watch what it does. The first time Chrome or Edge opens on a new PC, it may show a welcome page. Handsfree can click past it, or you can.
 
 ### When it checks with you
 

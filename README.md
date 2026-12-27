@@ -1,79 +1,80 @@
-<img src="src/assets/app.ico" width="72" alt="Handsfree icon">
+<div align="center">
+
+<img src="src/assets/app.ico" width="80" alt="">
 
 # Handsfree
 
-Talk to your Windows PC and it does the work. Say "open Paint and draw a sun" or "make me a 25-minute focus timer", and Handsfree clicks, types, draws and builds it.
+**Talk to your Windows PC and it does the work.**<br>
+Chrome, Edge and your other apps, controlled by voice with your own Claude API key. No ChatGPT plan needed.
 
-**Gemini** listens and speaks. **Claude** thinks and works the mouse and keyboard. You bring your own API keys.
+[Download](../../releases) · [User guide](docs/USER_GUIDE.md) · [How it works](docs/HOW_IT_WORKS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-> [!WARNING]
-> This is an early beta. Handsfree controls your real mouse and keyboard, and AI makes mistakes. Close anything sensitive before you use it, watch what it does, and press **Esc** to stop it. It has no spending limit, so [set one with your AI provider](docs/USER_GUIDE.md#what-it-costs).
+![Handsfree in action](docs/images/tour.webp)
 
-[![Watch the 2-minute tour of Handsfree](docs/images/video.png)](docs/video/handsfree-tour.mp4)
+</div>
 
-**[Watch the 2-minute tour](docs/video/handsfree-tour.mp4)**. It is animated, with music and on-screen text.
+Say "open Chrome and find me a flight from Mumbai to Goa" and watch the mouse go. Handsfree works in the browser you already use, with your tabs and your logins. Gemini does the listening and Claude does the thinking.
 
-## See it
+![Handsfree searching for flights in Chrome](docs/images/chrome.jpg)
 
-| The app | An interface it made |
-|---|---|
-| ![The Handsfree window listing the steps of a flight search](docs/images/window.png) | ![A focus timer with a dial, buttons and time left](docs/images/focus-timer.png) |
-| Ask by voice or typing. Each step is listed as it happens, and **Stop** is always there. | Describe a tool and it appears on your screen. Click it or talk to it. This one is built in. |
+Not sure where something is? Ask, and it marks the spot.
 
-![A water tracker, a budget calculator and a quiz](docs/images/interfaces.png)
+![Handsfree pointing at the invoice button in Edge](docs/images/edge.jpg)
 
-*Ask for any interface you can describe. These are drawn examples. What Claude makes for you will look different.*
+Need a tool that doesn't exist? Describe it. Timers, trackers, calculators, forms: Claude builds a small window you can click or talk to, and it's still there tomorrow.
 
-![A circle and an arrow drawn over a document to show where to change the page size](docs/images/pointing.png)
+<img src="docs/images/focus-timer.png" width="360" alt="Focus timer">
 
-*It can draw over any app to show you where to click. Drawn example.*
+## Getting started
 
-## What it can do
+You need Windows 10 (2004 or later) or Windows 11, and a [Claude API key](https://platform.claude.com) with some credit. Add a free or paid [Gemini API key](https://aistudio.google.com/apikey) if you want to use your voice.
 
-- **Use your apps.** Open, click, type, scroll and draw, by voice or by typing a request.
-- **Find buttons by name.** It reads Windows' own live list of what is on screen, and takes a screenshot only when that list is not enough.
-- **Draw on top of the screen.** Labels, circles and arrows that your clicks pass through.
-- **Watch and keep up.** It can keep looking at the screen and update what it shows as things change.
-- **Build small interfaces.** Ask for a timer, tracker, calculator, form or quiz. It is saved, and you can click it or talk to it.
+1. Download `Handsfree.exe` from [Releases](../../releases) and open it. There's nothing to install.
+2. Paste in your keys and click **Save**.
+3. Type a request in the box at the bottom and click **Go**. Try this one:
 
-## Get started
+   > Open Chrome and find the weather in Mumbai this weekend
 
-You need Windows 10 (version 2004 or later) or Windows 11, and a Claude API key. For voice, you also need a microphone and a Gemini API key. There is nothing else to install.
+4. You'll see each step as it happens, then the answer.
+5. To talk instead, click **Start listening**.
 
-1. Get a Claude API key from [platform.claude.com](https://platform.claude.com) and add credit.
-2. For voice, get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
-3. Download `Handsfree.exe` from [Releases](../../releases) and open it.
-4. Paste your keys and choose **Save**. The app window appears in the top corner of your screen.
-5. Make your first request. In the box at the bottom of the window, type what you want in everyday words, then choose **Go**. For example:
+**Esc** stops everything.
 
-   > Open the calculator and work out 18% of 2,500
+Windows will probably warn you about an unknown publisher, because the app isn't code-signed yet. There's a checksum on every release, or you can [build it yourself](CONTRIBUTING.md#build-it) with one command.
 
-   Handsfree moves the mouse and types for you. You can follow each step in its window, which shows the answer or **Done** at the end.
-6. To use your voice, choose **Start listening** and say what you want.
+## Why not just use Skydive?
 
-To stop it at any time, press **Esc**.
+[Skydive](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) is OpenAI's version of this idea. It's faster and more polished. If you already pay for it, you may not need Handsfree. I'd pick Handsfree if you:
 
-Windows may warn you that the app is from an unknown publisher, because it is not code-signed. Each release lists a SHA-256 checksum so you can check your download, or you can [build it yourself](CONTRIBUTING.md#build-it) in a few seconds.
+- have a Claude API key and don't want a ChatGPT Pro plan
+- would rather pay per task than per month
+- live in the EEA, the UK or Switzerland, where Skydive isn't included with Pro
+- want to read the code, change it, or choose the model
 
-## Good to know
+| | Handsfree | Skydive |
+|---|---|---|
+| **You need** | A Claude API key | ChatGPT Pro or Business Premium |
+| **You pay** | For what you use, about $0.10 for a typical task | From $100 a month on Pro |
+| **Runs on** | Windows | Mac and Windows |
+| **Models** | Sonnet, Opus or Haiku | OpenAI's |
+| **Speed** | A few seconds between steps | Close to real time |
+| **Code** | Open source, MIT | Closed |
+| **Screen and voice data** | Goes to Anthropic and Google on your own keys | Goes to OpenAI, which says it keeps no audio or video |
 
-- **Your data.** What is on your screen goes to Anthropic, and your voice goes to Google. Handsfree has no server of its own and collects nothing. Read [Privacy](PRIVACY.md), above all if you use a free Gemini key.
-- **Cost.** You pay Anthropic and Google directly. See [what it costs](docs/USER_GUIDE.md#what-it-costs).
-- **Age and region.** Google requires Gemini API users to be 18 or over. In the EEA, the UK and Switzerland, use a paid Gemini key.
-- **Limits.** It cannot control apps running as administrator. Fast action can be missed while it is watching.
+Checked on 27 December 2026. The $0.10 is an estimate, and heavy use can cost more than a subscription. ChatGPT Plus also has a Skydive trial until 2 January 2027.
 
-## Documents
+## Before you rely on it
 
-| | |
-|---|---|
-| [User guide](docs/USER_GUIDE.md) | Everything you can do, with examples and costs |
-| [Troubleshooting](docs/TROUBLESHOOTING.md) | Fixes for common problems |
-| [How it works](docs/HOW_IT_WORKS.md) | The design, for the curious and for contributors |
-| [Privacy](PRIVACY.md) | What leaves your PC and where it goes |
-| [Security](SECURITY.md) | Risks, safeguards and how to report a problem |
-| [Contributing](CONTRIBUTING.md) | Building, testing and sending changes |
-| [Changelog](CHANGELOG.md) | What changed in each version |
+This is an early beta and it's moving your real mouse.
 
-## Licence
+- It makes mistakes. Keep an eye on it and close anything private first.
+- There's no spending limit in the app. [Set one with Anthropic](docs/USER_GUIDE.md#what-it-costs).
+- What's on your screen goes to Anthropic, and your voice goes to Google. On a free Gemini key, Google can use what you send. [Privacy](PRIVACY.md) has the details.
+- It can't control apps that run as administrator.
+- Google's terms ask for users to be 18 or over, and for a paid Gemini key in the EEA, the UK and Switzerland.
 
-[MIT](LICENSE). Handsfree is an independent project. It is not made or endorsed by Anthropic, Google or Microsoft, whose names and products belong to them.
+## Contributing
+
+Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). For security problems, see [SECURITY.md](SECURITY.md).
+
+[MIT licence](LICENSE). Not affiliated with Anthropic, Google, Microsoft or OpenAI.
