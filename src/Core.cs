@@ -232,7 +232,7 @@ Your last message is read aloud. The user wants only what they asked for:
             var text = Json.Write(body);
             for (int attempt = 0; ; attempt++)
             {
-                int status; string reply;
+                int status = 0; string reply = null;
                 try
                 {
                     using (var req = new HttpRequestMessage(HttpMethod.Post, Url))
@@ -251,9 +251,8 @@ Your last message is read aloud. The user wants only what they asked for:
                 {
                     ct.ThrowIfCancellationRequested();
                     if (attempt >= 2) throw new StepException("I can't reach Claude. Check your internet connection.");
-                    await Task.Delay(1000 << attempt, ct).ConfigureAwait(false);
-                    continue;
                 }
+                if (reply == null) { await Task.Delay(1000 << attempt, ct).ConfigureAwait(false); continue; }
                 if (status == 200) return Json.Read(reply);
                 if ((status == 429 || status >= 500) && attempt < 4)
                 {
