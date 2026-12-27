@@ -6,7 +6,8 @@
 
 **A Claude-powered alternative to OpenAI's Skydive, for Windows**<br>
 Ask by voice or text, and Claude works your mouse and keyboard in Chrome, Edge and other apps.<br>
-Gemini does the listening and talking. You use your own API keys, so you don't need a ChatGPT plan.
+Gemini does the listening and talking. You use your own API keys, so you don't need a ChatGPT plan.<br>
+**Windows only. Not for Mac or Linux.**
 
 [Download](../../releases) · [User guide](docs/USER_GUIDE.md) · [How it works](docs/HOW_IT_WORKS.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
