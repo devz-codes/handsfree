@@ -54,9 +54,9 @@ namespace Handsfree
             var first = Json.Str(new List<object>(Json.List(msgs[0], "content"))[0], "text"); var last = new List<object>(Json.List(msgs[msgs.Count - 1], "content"))[0];
             list = Json.Str(last, "text") ?? Json.Str(last, "content") ?? list; bool edge = first.Contains("The user now says: In Edge");
             if (msgs.Count == 1) stage = 0;
-            // A new browser may greet people first. Politely move past it.
+            // A new browser may greet people first, sometimes a moment late. Move past it, then type the address again.
             var hello = Regex.Match(list, "\\[(\\d+)\\] button \"(Stay signed out|Don't sign in|Start without your data|Continue without signing in|Confirm and continue|Continue without this data)[^\"]*\"");
-            if (stage == 1 && hello.Success) return Wrap(Act("{\"steps\":[{\"do\":\"click\",\"id\":" + hello.Groups[1] + "},{\"do\":\"wait\",\"ms\":3000}]}"));
+            if ((stage == 1 || stage == 2) && hello.Success) { stage = 1; return Wrap(Act("{\"steps\":[{\"do\":\"click\",\"id\":" + hello.Groups[1] + "},{\"do\":\"wait\",\"ms\":3000}]}")); }
             int turn = ++stage;
             try
             {
