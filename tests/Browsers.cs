@@ -97,6 +97,7 @@ namespace Handsfree
                 try
                 {
                     Thread.Sleep(2500); form.Invoke((Action)(() => Native.SetWindowDisplayAffinity(form.Handle, 0)));   // show our window in the pictures
+                    form.Invoke((Action)SettingsPicture);
                     Ask(form, "Open Chrome and find me a flight from Mumbai to Goa", "₹3,450."); File.WriteAllBytes("dist\\chrome.jpg", desk.Screenshot());
                     Check("Chrome: opens, fills in a form and searches", searched == "Mumbai>Goa"); Check("Chrome: the results can be read back", list.Contains("07:10"));
                     Ask(form, "In Edge, show me where to download my invoice", "marked button."); Thread.Sleep(700); File.WriteAllBytes("dist\\edge.jpg", desk.Screenshot());
@@ -109,6 +110,17 @@ namespace Handsfree
             }) { IsBackground = true };
             work.Start(); Application.Run(form); File.Delete(Path.Combine(Settings.Dir, "settings.json")); return failed == 0 ? 0 : 1;
         }
+        // The Settings window as a new user would fill it in. The keys are made up and nothing is saved.
+        static void SettingsPicture()
+        {
+            using (var f = new SettingsForm(new Settings { ClaudeKey = "made-up-claude-key-for-the-picture", GeminiKey = "made-up-gemini-key-for-picture" }))
+            {
+                f.Show(); Application.DoEvents(); Thread.Sleep(600); Application.DoEvents();
+                using (var b = new Bitmap(f.Width, f.Height)) { f.DrawToBitmap(b, new Rectangle(0, 0, f.Width, f.Height)); b.Save("dist\\settings.jpg", System.Drawing.Imaging.ImageFormat.Jpeg); }
+                f.Close();
+            }
+        }
+
         static void Ask(MainForm form, string ask, string ending)
         {
             form.Invoke((Action)(() => { Inside<TextBox>(form, t => true).Text = ask; Inside<Button>(form, x => x.Text == "Go").PerformClick(); }));
