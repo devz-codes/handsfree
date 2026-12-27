@@ -1,0 +1,37 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and run tests
+        shell: cmd
+        run: build.cmd test
+      - name: Check on a real Windows desktop
+        shell: cmd
+        run: dist\Smoke.exe
+      - name: Prepare a draft pre-release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          $sum = (Get-FileHash dist/Handsfree.exe -Algorithm SHA256).Hash.ToLower()
+          "$sum  Handsfree.exe" | Set-Content dist/SHA256SUMS.txt
+          @"
+          Early beta. Read the [README](https://github.com/$env:GITHUB_REPOSITORY#readme) and [Privacy](https://github.com/$env:GITHUB_REPOSITORY/blob/main/PRIVACY.md) before you use it.
+
+          Download ``Handsfree.exe`` below and open it. It is not code-signed, so Windows may warn you.
+
+          SHA-256: ``$sum``
+
+          See the [changelog](https://github.com/$env:GITHUB_REPOSITORY/blob/main/CHANGELOG.md) for what is new.
+          "@ | Set-Content notes.md
+          gh release create $env:TAG dist/Handsfree.exe dist/SHA256SUMS.txt --draft --prerelease --title "Handsfree $env:TAG" --notes-file notes.md
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

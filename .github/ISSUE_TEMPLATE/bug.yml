@@ -1,0 +1,31 @@
+name: Something went wrong
+description: Report a bug
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Never include an API key.** Check pictures for private details before you attach them. For security problems, use Security > Report a vulnerability instead."
+  - type: textarea
+    id: asked
+    attributes:
+      label: "What did you ask for?"
+      placeholder: "Open Paint and draw a sun"
+    validations: { required: true }
+  - type: textarea
+    id: happened
+    attributes:
+      label: "What happened instead?"
+      description: "Copy the lines from the Handsfree window if you can."
+    validations: { required: true }
+  - type: input
+    id: windows
+    attributes:
+      label: "Windows version"
+      placeholder: "Windows 11 24H2"
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: "Handsfree version"
+      placeholder: "0.2.0"
+    validations: { required: true }
