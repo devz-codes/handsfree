@@ -17,7 +17,7 @@ Gemini does the listening and talking. You use your own API keys, so you don't n
 
 </div>
 
-> **Early beta.** Live Claude and Gemini have both worked on one Windows laptop. The automated tests use scripted AI replies, and not every feature has been tried live.
+> **Early beta.** The automated tests use scripted AI replies, and not every feature has been tried live.
 
 Handsfree is built to work in the browser you already use, with your tabs and your logins. For example: "open Chrome and find me a flight from Mumbai to Goa".
 
