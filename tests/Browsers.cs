@@ -16,7 +16,7 @@ namespace Handsfree
 {
     static class Browsers
     {
-        static int failed; static string site, list = ""; static volatile string searched = "", clicked = ""; static int stage;
+        static int failed; static string site, list = ""; static volatile string searched = "", clicked = ""; static int stage, bx, by;
         static void Check(string what, bool ok) { if (!ok) failed++; Console.WriteLine((ok ? "PASS  " : "FAIL  ") + what); }
 
         const string Style = "<!doctype html><meta charset=utf-8><style>body{margin:0;font:17px 'Segoe UI',sans-serif;color:#1c2421;background:#f3f6f4}header{background:#0e6e56;color:#fff;padding:18px 36px;font-size:22px;font-weight:600}main{max-width:640px;padding:28px 36px}h1{font-size:28px;margin:0 0 18px}form{display:flex;gap:12px;align-items:end}label{display:grid;gap:4px;font-size:14px;color:#5c6963}input{font:inherit;font-size:18px;padding:10px;width:170px;border:1px solid #b9c5bf;border-radius:8px}button,.b{font:inherit;font-weight:600;padding:12px 20px;border:0;border-radius:8px;background:#0e6e56;color:#fff}.r{display:flex;justify-content:space-between;background:#fff;border:1px solid #d6dcd8;border-radius:10px;padding:16px 20px;margin-top:12px}.r b{font-size:20px}</style>";
@@ -65,7 +65,7 @@ namespace Handsfree
                 else if (turn == 3 && !edge) content = Act("{\"steps\":[{\"do\":\"type\",\"id\":" + Find("text field", "From").Groups[1] + ",\"text\":\"Mumbai\"},{\"do\":\"type\",\"id\":" + Find("text field", "To").Groups[1] + ",\"text\":\"Goa\"},{\"do\":\"click\",\"id\":" + Find("button", "Search flights").Groups[1] + "},{\"do\":\"wait\",\"ms\":1500}]}");
                 else if (turn == 3)
                 {
-                    var b = Find("button", "Download invoice"); int x = int.Parse(b.Groups[2].Value), y = int.Parse(b.Groups[3].Value), r = int.Parse(b.Groups[4].Value) / 2 + 14;
+                    var b = Find("button", "Download invoice"); int x = int.Parse(b.Groups[2].Value), y = int.Parse(b.Groups[3].Value), r = int.Parse(b.Groups[4].Value) / 2 + 14; bx = x; by = y;
                     content = Json.Obj("type", "tool_use", "id", "t3", "name", "overlay", "input", Json.Read("{\"items\":[{\"id\":\"ring\",\"kind\":\"circle\",\"x\":" + x + ",\"y\":" + y + ",\"r\":" + r + ",\"color\":\"#ff8a00\",\"thick\":5},{\"id\":\"arrow\",\"kind\":\"arrow\",\"x\":" + (x + 190) + ",\"y\":" + (y - 120) + ",\"x2\":" + (x + r * 3 / 4 + 8) + ",\"y2\":" + (y - r * 3 / 4) + ",\"color\":\"#ff8a00\",\"thick\":5},{\"id\":\"note\",\"text\":\"Click here for your invoice\",\"x\":" + (x + 190) + ",\"y\":" + (y - 145) + ",\"size\":24}]}"));
                 }
                 else content = Json.Obj("type", "text", "text", edge ? "It is the circled button." : "The cheapest is the 07:10, for ₹3,450.");
@@ -97,7 +97,7 @@ namespace Handsfree
                     Ask(form, "Open Chrome and find me a flight from Mumbai to Goa", "₹3,450."); File.WriteAllBytes("dist\\chrome.jpg", desk.Screenshot());
                     Check("Chrome: opens, fills in a form and searches", searched == "Mumbai>Goa"); Check("Chrome: the results can be read back", list.Contains("07:10"));
                     Ask(form, "In Edge, show me where to download my invoice", "circled button."); Thread.Sleep(700); File.WriteAllBytes("dist\\edge.jpg", desk.Screenshot());
-                    var b = Find("button", "Download invoice"); desk.Do(Json.Obj("do", "click", "x", int.Parse(b.Groups[2].Value), "y", int.Parse(b.Groups[3].Value)), CancellationToken.None); Thread.Sleep(1500);
+                    desk.Do(Json.Obj("do", "click", "x", bx, "y", by), CancellationToken.None); Thread.Sleep(1500);
                     Check("Edge: a click goes through the drawing to the button", clicked == "yes");
                 }
                 catch (Exception e) { failed++; Console.WriteLine("FAIL  " + e); File.WriteAllBytes("dist\\browser-problem.jpg", desk.Screenshot()); }
