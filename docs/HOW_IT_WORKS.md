@@ -65,4 +65,4 @@ Claude writes one HTML page. The app serves it from `127.0.0.1` and opens it in 
 | `tests/WindowsSmoke.cs` | A check on a real Windows desktop |
 | `tests/Browsers.cs` | The app at work in real Chrome and Edge |
 
-There are no third-party packages. Everything comes from .NET Framework 4.8 and Windows.
+There are no third-party packages. Everything come from .NET Framework 4.8 and Windows.
